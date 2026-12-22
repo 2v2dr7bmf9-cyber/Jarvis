@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width">
+<title>Jarvis prototipo</title>
+<style>
+body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#1f1e1d;background:#fff;overflow-wrap:break-word}
+p,h1,h2,h3,h4,h5,h6,li,td,th,figcaption{unicode-bidi:plaintext}
+h1,h2,h3,h4,h5,h6{line-height:1.3}
+img{max-width:100%;height:auto}
+.crop{display:inline-block;position:relative;overflow:hidden;max-width:100%}
+.crop img{position:absolute;max-width:none}
+figure{margin:1.5rem 0}
+figcaption{color:#5e5d59;font-size:.875rem}
+[data-align=center]{display:block;margin-inline:auto;text-align:center}
+[data-align=right]{display:block;margin-left:auto;text-align:right}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #d1cfc5;padding:.4rem .6rem;vertical-align:top}
+th{background:#f5f4ed;text-align:start}
+table[data-door-borders] :is(th,td){border-width:0}
+table[data-door-borders=horizontal] :is(th,td){border-block-width:1px}
+pre,code{font-family:ui-monospace,monospace;font-size:.875em;background:#f5f4ed}
+pre{padding:1rem;white-space:pre-wrap}
+pre code{font-size:inherit}
+blockquote{margin-inline:0;padding-inline-start:1rem;border-inline-start:3px solid #d1cfc5}
+blockquote[data-callout]{position:relative;padding:10px 16px 10px 44px;border:0;border-radius:12px;background:14px 13px/20px no-repeat;color:#1f1e1d;color-scheme:light;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+blockquote[data-callout=info]{background-color:#e5effb;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231757ac' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.376'/%3E%3Ccircle cx='10' cy='6.5' r='.375' fill='%231757ac'/%3E%3Cpath d='M10 9.63V13.38'/%3E%3C/svg%3E")}
+blockquote[data-callout=success]{background-color:#def2e0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23006c10' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.375'/%3E%3Cpath d='M6.75 10.375L9.25 13.125L13.25 7.375'/%3E%3C/svg%3E")}
+blockquote[data-callout=warning]{background-color:#fef6e3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23794c02' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.958 11.5L12.727 6.24C11.824 4.77 11.373 4.04 10.794 3.79C10.287 3.57 9.713 3.57 9.206 3.79C8.627 4.04 8.176 4.77 7.273 6.24L4.042 11.5C3.063 13.09 2.574 13.89 2.63 14.55C2.679 15.12 2.972 15.64 3.434 15.98C3.964 16.38 4.899 16.38 6.769 16.38L13.231 16.38C15.101 16.38 16.036 16.38 16.566 15.98C17.028 15.64 17.321 15.12 17.37 14.55C17.426 13.89 16.937 13.09 15.958 11.5ZM10 7.62V10.38'/%3E%3Ccircle cx='10' cy='13' r='.375' fill='%23794c02'/%3E%3C/svg%3E")}
+.callout-lead{position:absolute;left:14px;opacity:0}
+blockquote[data-callout]>:first-child{margin-top:0}
+blockquote[data-callout]>:last-child{margin-bottom:0}
+li>p{margin:.25rem 0}
+li[data-checked]{list-style:none}
+li[data-checked]>:is(p,h1,h2,h3,h4,h5,h6):first-child{display:inline}
+mark{background:#fde5b4}
+mark[data-color=green]{background:#c7eac5}
+mark[data-color=blue]{background:#cfe2f9}
+mark[data-color=pink]{background:#f7d3e0}
+mark[data-color=purple]{background:#e0dcf8}
+mark[data-color=grey]{background:#e1e1de}
+mark[data-color=red]{background:#f9bebe}
+mark[data-color=orange]{background:#f7d9ca}
+mark[data-color=teal]{background:#bfeee5}
+[data-bg-deep]{color-scheme:dark;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[data-bg-deep] a[href]{color:light-dark(#00e,#9dc8f7)}
+[data-bg-deep] code{background:#fff3;background:light-dark(#f5f4ed,#fff3)}
+a mark[data-bg-deep]{text-decoration:underline}
+[data-bg-deep] figcaption{color:inherit}
+[data-bg-deep] :is(pre,:is(mark,th,[data-bg]):not([data-bg-deep])){color-scheme:light;color:#1f1e1d}
+[data-text-color=red]{color:#a42528;color:light-dark(#a42528,#f17778)}
+[data-text-color=yellow]{color:#895902;color:light-dark(#895902,#e49c06)}
+[data-text-color=green]{color:#006c10;color:light-dark(#006c10,#53c556)}
+[data-text-color=teal]{color:#006674;color:light-dark(#006674,#00c2c9)}
+[data-text-color=purple]{color:#5437b8;color:light-dark(#5437b8,#a89af0)}
+[data-text-color=grey]{color:#5e5e5e;color:light-dark(#5e5e5e,#a4a4a4)}
+[data-text-color=orange]{color:#90370f;color:light-dark(#90370f,#f18a59)}
+[data-text-color=pink]{color:#902552;color:light-dark(#902552,#ee7fac)}
+@supports not (color:light-dark(#000,#fff)){[data-bg-deep] [data-text-color]{color:inherit}}
+[data-door-font=sans]{font-family:system-ui}
+[data-door-font=serif]{font-family:Georgia}
+[data-door-font=mono]{font-family:ui-monospace}
+[data-door-font=arial]{font-family:Arial}
+[data-door-font=courier]{font-family:Courier New}
+[data-door-font=georgia]{font-family:Georgia}
+[data-door-font=helvetica]{font-family:Helvetica}
+[data-door-font=times]{font-family:Times New Roman}
+[data-door-font=verdana]{font-family:Verdana}
+</style>
+</head>
+<body>
+<h1 id="jarvis-prototipo">Jarvis prototipo</h1>
+<p>Salva questo codice in un file chiamato index.html. Mettilo su un hosting gratuito come Netlify Drop o GitHub Pages, apri il link con Chrome sul tablet e scegli Installa app. Il microfono richiede una connessione https.</p>
+<h2 id="cosa-sa-fare">Cosa sa fare</h2>
+<p>Ascolta in italiano, risponde con voce maschile grave, cerca su Google, apre siti, chiama un numero, salva note e le rilegge. Sveglie e rubrica completa richiedono un’app Android nativa, che sarà il passo successivo.</p>
+<h2 id="codice">Codice</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;it&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Jarvis&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;background:#021218;color:#4fd8ff;font-family:sans-serif;text-align:center}
+#o{width:160px;height:160px;border:4px solid #4fd8ff;border-radius:50%;margin:60px auto 20px;box-shadow:0 0 40px #4fd8ff}
+button{font-size:22px;padding:16px 32px;border-radius:30px;border:0;background:#4fd8ff;color:#021218}
+#t{margin:20px;font-size:18px;min-height:80px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div id=&quot;o&quot;&gt;&lt;/div&gt;&lt;button id=&quot;b&quot;&gt;Parla con Jarvis&lt;/button&gt;&lt;div id=&quot;t&quot;&gt;Pronto.&lt;/div&gt;
+&lt;script&gt;
+const t=document.getElementById(&#39;t&#39;);
+function say(s){t.textContent=s;const u=new SpeechSynthesisUtterance(s);u.lang=&#39;it-IT&#39;;u.pitch=0.6;u.rate=0.95;
+const v=speechSynthesis.getVoices().filter(x=&gt;x.lang.startsWith(&#39;it&#39;));
+const m=v.find(x=&gt;/luca|male|uomo|cosimo/i.test(x.name));if(m||v[0])u.voice=m||v[0];speechSynthesis.speak(u);}
+function handle(q){q=q.toLowerCase().replace(/^jarvis[, ]*/,&#39;&#39;);let m;
+if(m=q.match(/cerca (.+)/)){say(&#39;Cerco &#39;+m[1]);open(&#39;https://www.google.com/search?q=&#39;+encodeURIComponent(m[1]));}
+else if(m=q.match(/chiama (?:il )?(?:numero )?([\d ]+)/)){say(&#39;Chiamo&#39;);location.href=&#39;tel:&#39;+m[1].replace(/ /g,&#39;&#39;);}
+else if(m=q.match(/apri (youtube|google|maps|gmail|whatsapp)/)){const s={youtube:&#39;https://youtube.com&#39;,google:&#39;https://google.com&#39;,maps:&#39;https://maps.google.com&#39;,gmail:&#39;https://mail.google.com&#39;,whatsapp:&#39;https://web.whatsapp.com&#39;};say(&#39;Apro &#39;+m[1]);open(s[m[1]]);}
+else if(m=q.match(/(?:segna|nota) (.+)/)){const n=JSON.parse(localStorage.n||&#39;[]&#39;);n.push(m[1]);localStorage.n=JSON.stringify(n);say(&#39;Nota salvata&#39;);}
+else if(/leggi.*note/.test(q)){const n=JSON.parse(localStorage.n||&#39;[]&#39;);say(n.length?n.join(&#39;. &#39;):&#39;Non hai note&#39;);}
+else if(/che ore|che ora/.test(q)){say(&#39;Sono le &#39;+new Date().toLocaleTimeString(&#39;it-IT&#39;,{hour:&#39;2-digit&#39;,minute:&#39;2-digit&#39;}));}
+else say(&#39;Non ho capito, signore.&#39;);}
+const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){t.textContent=&#39;Riconoscimento vocale non supportato.&#39;;}else{
+const r=new R();r.lang=&#39;it-IT&#39;;r.onresult=e=&gt;handle(e.results[0][0].transcript);
+r.onerror=e=&gt;say(&#39;Errore: &#39;+e.error);
+b.onclick=()=&gt;{speechSynthesis.cancel();r.start();t.textContent=&#39;Ti ascolto...&#39;;};}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+</body>
+</html>
